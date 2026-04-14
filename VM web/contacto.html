@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | VM Concept store - InStore</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contacto-header {
+            position: relative;
+            min-height: 60vh;
+            background: linear-gradient(135deg, #c4a484 0%, #a58d7a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .contacto-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.pexels.com/photos/5638302/pexels-photo-5638302.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;
+            opacity: 0.2;
+            mix-blend-mode: overlay;
+        }
+        
+        .contacto-header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contacto-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        
+        .contacto-header p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .form-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* ✅ mejora de inputs (sin cambiar estructura) */
+        .contact-form .form-control{
+            border-radius: 14px;
+            padding: 12px 14px;
+            border: 1px solid rgba(0,0,0,0.12);
+        }
+        .contact-form .form-control:focus{
+            border-color: rgba(196,164,132,0.55);
+            box-shadow: 0 0 0 .2rem rgba(196,164,132,0.18);
+        }
+
+        /* ✅ badge superior consistente */
+        .contacto-badge{
+            display:inline-block;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.28);
+            color: rgba(255,255,255,0.95);
+            padding: 8px 18px;
+            border-radius: 999px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        @media (max-width: 768px) {
+            .contacto-header h1 { font-size: 2.5rem; }
+            .contact-title { font-size: 1.5rem; }
+            .form-title { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body class="contacto-page">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-lightmode">
+    <div class="container">
+
+        <!-- ✅ Botón Inicio (premium oscuro) -->
+        <a href="./index.html" class="btn-nav-home" aria-label="Volver a inicio">
+            <i class="fas fa-arrow-left"></i> Inicio
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="./nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="./coleccion.html">Colección</a></li>
+                <li class="nav-item"><a class="nav-link" href="./concepto.html">Concepto</a></li>
+                <li class="nav-item"><a class="nav-link" href="./sectores.html">Sectores</a></li>
+                <li class="nav-item"><a class="nav-link" href="./proyectos.html">Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Header con gradiente elegante -->
+<section class="contacto-header">
+    <div class="contacto-header-content">
+        <div class="contacto-badge" data-aos="fade-up">HABLEMOS DE TU PROYECTO</div>
+        <h1 data-aos="fade-up" data-aos-delay="100">Contacto</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Estamos en Arroyomolinos para ayudarte con tu proyecto</p>
+    </div>
+</section>
+
+<!-- Sección de contacto -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Información de contacto -->
+            <div class="col-lg-5 mb-4" data-aos="fade-right">
+                <div class="contact-info p-4" style="background: #f8f8f8; height: 100%; border-radius: 25px;">
+                    <h3 class="contact-title">Información de contacto</h3>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="contact-icon me-3">
+                            <i class="fas fa-map-marker-alt fa-2x" style="color: #c4a484;"></i>
+                        </div>
+                        <div>
+                            <h5>InStore - Escaparatismo</h5>
+                            <p class="mb-1">Calle Galileo Galilei 4</p>
+                            <p class="mb-1">28939 Arroyomolinos, Madrid</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="contact-icon me-3">
+                            <i class="fas fa-envelope fa-2x" style="color: #c4a484;"></i>
+                        </div>
+                        <div>
+                            <h5>Email</h5>
+                            <p class="mb-1">marketing@e-com.es</p>
+                            <p>info@vmconceptstore.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="contact-icon me-3">
+                            <i class="fas fa-phone fa-2x" style="color: #c4a484;"></i>
+                        </div>
+                        <div>
+                            <h5>Teléfono</h5>
+                            <p class="mb-1">+34 916 123 456</p>
+                            <p>+34 916 123 457</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="contact-icon me-3">
+                            <i class="fas fa-clock fa-2x" style="color: #c4a484;"></i>
+                        </div>
+                        <div>
+                            <h5>Horario</h5>
+                            <p class="mb-1">Lunes a Viernes: 9:00 - 18:00</p>
+                            <p>Sábados: 10:00 - 14:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links mt-5">
+                        <h5>Síguenos</h5>
+                        <!-- TODO: pon aquí tus URLs reales -->
+                        <a href="#" class="btn btn-outline-dark btn-sm me-2" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-dark btn-sm me-2" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-dark btn-sm me-2" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="btn btn-outline-dark btn-sm" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulario de contacto -->
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="contact-form p-4" style="background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 25px;">
+                    <h3 class="form-title">Envíanos tu mensaje</h3>
+                    <p class="mb-4">Cuéntanos tu proyecto y te asesoraremos sin compromiso.</p>
+
+                    <form action="https://formspree.io/f/mbdpwzew" method="POST">
+                        <input type="text" name="_gotcha" style="display:none">
+                        <input type="hidden" name="_next" value="./contacto.html">
+                        <input type="hidden" name="_subject" value="Nuevo mensaje desde VM Concept store (web)">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre completo</label>
+                                <input type="text" name="nombre" class="form-control" placeholder="Ej: María García" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Empresa</label>
+                                <input type="text" name="empresa" class="form-control" placeholder="Nombre de tu empresa">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="tu@email.com" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" name="telefono" class="form-control" placeholder="+34 ...">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Sector de interés</label>
+                            <select name="sector" class="form-control">
+                                <option>Selecciona un sector</option>
+                                <option>Fashion / Moda</option>
+                                <option>Beauty / Cosmética</option>
+                                <option>Gastronomía</option>
+                                <option>Luxury / Lujo</option>
+                                <option>Otros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Mensaje</label>
+                            <textarea name="mensaje" class="form-control" rows="5" placeholder="Cuéntanos los detalles de tu proyecto..." required></textarea>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="privacy" required>
+                            <label class="form-check-label" for="privacy">Acepto la política de privacidad</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary-custom" style="background: linear-gradient(135deg, #c4a484 0%, #a58d7a 100%); width: 100%; padding: 14px; border: none; border-radius: 50px; color: #fff; font-weight: 600;">
+                            Enviar mensaje <i class="fas fa-paper-plane ms-2"></i>
+                        </button>
+
+                        <p class="mt-3 mb-0" style="font-size:0.85rem; color:#777;">
+                            Al enviar este formulario aceptas el tratamiento de tus datos para responder a tu solicitud.
+                        </p>
+                    </form>
+
+                    <div class="mt-4 p-3" style="background:#f8f8f8; border-radius: 18px; border:1px solid rgba(0,0,0,0.06);">
+                        <strong style="display:block; margin-bottom:6px;">¿A qué correo llegan los mensajes?</strong>
+                        <div style="font-size:0.92rem; color:#666; line-height:1.6;">
+                            Estás usando <strong>Formspree</strong>. El destinatario se cambia en tu panel de Formspree
+                            (Form → Settings/Emails), no desde el HTML.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mapa -->
+<section class="map-section">
+    <div class="container-fluid p-0">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3039.417563782473!2d-3.907971684604536!3d40.37596397936998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd418b3f0b7c7c5b%3A0x6c3c9a3c7b8c9a3!2sArroyomolinos%2C%20Madrid!5e0!3m2!1ses!2ses!4v1620000000000!5m2!1ses!2ses" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>VM Concept store</h5>
+                <p>Sistemas modulares de exposición y escaparatismo profesional.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces rápidos</h5>
+                <ul class="footer-links">
+                    <li><a href="./coleccion.html">Colección</a></li>
+                    <li><a href="./concepto.html">Concepto</a></li>
+                    <li><a href="./sectores.html">Sectores</a></li>
+                    <li><a href="./proyectos.html">Proyectos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>InStore - Escaparatismo</h5>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Galileo Galilei 4, Arroyomolinos</p>
+                <p><i class="fas fa-envelope"></i> marketing@e-com.es</p>
+                <p><i class="fas fa-phone"></i> +34 916 123 456</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="copyright">© 2026 VM Concept store - InStore. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="main.js"></script>
+<script>AOS.init({ duration: 800, once: true, offset: 100 });</script>
+</body>
+</html>

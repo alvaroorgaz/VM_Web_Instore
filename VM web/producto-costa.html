@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa | VM Concept store - InStore</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root{
+            --brand:#c4a484;
+            --brand2:#a58d7a;
+            --dark:#1a2c3e;
+        }
+
+        /* =========================================================
+           SOLO FORMATO (idéntico a Cala) - sin cambiar textos/imagenes
+           ========================================================= */
+
+        /* top spacer (igual que Cala) */
+        .page-top-spacer{ padding-top: 92px; }
+
+        /* breadcrumb wrap (igual que Cala) */
+        .breadcrumb-wrap{ background: #f8f8f8; border-bottom: 1px solid rgba(0,0,0,.05); }
+
+        /* hero (igual que Cala) */
+        .product-hero{
+            position: relative;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 45%, #16213e 100%);
+            overflow:hidden;
+            padding: 48px 0 28px;
+        }
+        .product-hero::before{
+            content:'';
+            position:absolute;
+            inset:0;
+            /* NO cambio tu imagen principal real: esto es solo fondo/estética */
+            background: url('https://images.pexels.com/photos/5638303/pexels-photo-5638303.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover no-repeat;
+            opacity:.12;
+            filter: blur(2px);
+            transform: scale(1.03);
+        }
+        .product-hero .container{ position:relative; z-index:2; }
+        .product-hero h1{
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: .5px;
+            color:#fff;
+            margin: 8px 0 10px;
+        }
+        .product-hero .subtitle{ color: rgba(255,255,255,.85); margin:0; font-size: 1.05rem; }
+
+        .hero-badges .badge{ border-radius: 999px; padding: 10px 14px; font-weight: 600; letter-spacing: .3px; }
+        .badge-soft{
+            background: rgba(196,164,132,.18) !important;
+            border: 1px solid rgba(196,164,132,.35) !important;
+            color: #ffe9d0 !important;
+        }
+
+        /* galería premium (igual que Cala) */
+        .gallery-card{
+            background:#fff;
+            border-radius: 22px;
+            overflow:hidden;
+            box-shadow: 0 14px 40px rgba(0,0,0,.08);
+            border: 1px solid rgba(0,0,0,.06);
+        }
+        .main-image{ position: relative; background: #f6f6f6; }
+        .main-image img{
+            width:100%;
+            height: 520px;
+            object-fit: cover;
+            display:block;
+            transition: opacity 0.25s ease;
+        }
+        @media (max-width: 992px){ .main-image img{ height: 360px; } }
+
+        .thumbs{ background:#fff; padding: 14px; border-top: 1px solid rgba(0,0,0,.06); }
+        .thumb{
+            border-radius: 14px;
+            overflow:hidden;
+            border: 1px solid rgba(0,0,0,.08);
+            cursor:pointer;
+            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+            opacity:.75;
+        }
+        .thumb:hover{ transform: translateY(-2px); box-shadow: 0 12px 22px rgba(0,0,0,.10); opacity:1; }
+        .thumb img{ width:100%; height: 82px; object-fit: cover; display:block; }
+        @media (max-width: 576px){ .thumb img{ height: 64px; } }
+        .thumb.is-active{ opacity:1; }
+
+        /* columna derecha: tarjeta + títulos (igual que Cala) */
+        .info-card{
+            background:#fff;
+            border-radius: 22px;
+            box-shadow: 0 14px 40px rgba(0,0,0,.08);
+            border: 1px solid rgba(0,0,0,.06);
+            padding: 22px;
+        }
+        .section-title{
+            font-family:'Montserrat',sans-serif;
+            font-weight:800;
+            color: var(--dark);
+            margin: 0 0 10px;
+        }
+        .muted{ color:#6b7280; }
+        .feature-list li{ margin-bottom: 10px; color:#334155; }
+        .feature-list i{ color: #22c55e; }
+
+        /* selectores (ya los tenías, los dejo igual a Cala) */
+        .selector-block{
+            background: linear-gradient(135deg, rgba(196,164,132,.10), rgba(165,141,122,.06));
+            border: 1px solid rgba(196,164,132,.22);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .material-buttons{
+            display:flex;
+            gap:10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .material-btn{
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 2px solid rgba(0,0,0,.15);
+            box-shadow: 0 8px 18px rgba(0,0,0,.08);
+            cursor:pointer;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .material-btn:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px rgba(0,0,0,.12);
+        }
+
+        .size-buttons{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-top:10px;
+        }
+        .size-btn{
+            border: 2px solid rgba(26,44,62,.18);
+            background:#fff;
+            color: var(--dark);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-weight: 700;
+            min-width: 56px;
+            transition: all .2s ease;
+        }
+        .size-btn:hover{
+            transform: translateY(-2px);
+            border-color: rgba(196,164,132,.6);
+            box-shadow: 0 12px 22px rgba(0,0,0,.10);
+        }
+        .size-btn.active{
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%) !important;
+            color: #fff !important;
+            border-color: transparent !important;
+        }
+
+        /* precio (igual que Cala) */
+        .price-card{
+            background: linear-gradient(135deg, rgba(196,164,132,.18), rgba(165,141,122,.10));
+            border: 1px solid rgba(196,164,132,.28);
+            border-radius: 18px;
+            padding: 16px;
+        }
+        .price-label{
+            color:#6b7280;
+            font-weight:600;
+            display:block;
+            margin-bottom: 4px;
+        }
+        .price-large{
+            font-family:'Montserrat',sans-serif;
+            font-weight: 900;
+            color: #111827;
+            font-size: 2.1rem;
+            line-height: 1.1;
+            margin: 2px 0 6px;
+        }
+
+        /* botón presupuesto (idéntico a Cala) */
+        .btn-add-to-cart{
+            width: 100%;
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 16px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            color:#fff;
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
+            box-shadow: 0 16px 30px rgba(196,164,132,.25);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .btn-add-to-cart:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 22px 40px rgba(196,164,132,.35);
+        }
+
+        /* compatibles (igual que Cala) */
+        .compat-section{ margin-top: 28px; }
+        .compat-card{
+            background:#fff;
+            border-radius: 22px;
+            overflow:hidden;
+            border: 1px solid rgba(0,0,0,.06);
+            box-shadow: 0 14px 40px rgba(0,0,0,.08);
+            height:100%;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .compat-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 52px rgba(0,0,0,.14); }
+        .compat-img{ width:100%; height: 190px; object-fit: cover; display:block; background:#f3f4f6; }
+        .compat-body{ padding: 16px; }
+        .compat-title{ font-family:'Montserrat',sans-serif; font-weight:800; margin:0 0 6px; color: var(--dark); font-size: 1.05rem; }
+        .compat-meta{ font-size:.88rem; color:#6b7280; margin:0 0 10px; }
+        .compat-price{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top: 10px; }
+        .compat-price strong{ font-family:'Montserrat',sans-serif; font-weight:900; color:#111827; font-size: 1.15rem; }
+        .tag{
+            display:inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing:.2px;
+            background: rgba(196,164,132,.16);
+            color: #6b4f3d;
+            border: 1px solid rgba(196,164,132,.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar (igual) -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <span class="vm">VM</span> <span class="concept-store">Concept store</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+  <li class="nav-item"><a class="nav-link" href="./nosotros.html">Nosotros</a></li>
+  <li class="nav-item"><a class="nav-link" href="./coleccion.html">Colección</a></li>
+  <li class="nav-item"><a class="nav-link" href="./concepto.html">Concepto</a></li>
+  <li class="nav-item"><a class="nav-link" href="./sectores.html">Sectores</a></li>
+  <li class="nav-item"><a class="nav-link" href="./proyectos.html">Proyectos</a></li>
+  <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+</ul>
+        </div>
+    </div>
+</nav>
+
+<div class="page-top-spacer"></div>
+
+<!-- Breadcrumb (mismo formato Cala) -->
+<section class="breadcrumb-wrap py-3">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="coleccion.html">Colección</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Costa</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- HERO (solo formato, no cambia tu contenido real) -->
+<section class="product-hero">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <div class="hero-badges mb-3">
+                    <!-- mantengo tus mismas etiquetas, solo estética premium -->
+                    <span class="badge badge-soft me-2">Moda</span>
+                    <span class="badge badge-soft me-2">Gastronomía</span>
+                    <span class="badge badge-soft">Exhibición media</span>
+                </div>
+                <h1>Costa</h1>
+                <p class="subtitle">Abierto · Versátil · Equilibrado</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="contacto.html" class="btn btn-light btn-lg" style="border-radius:999px; font-weight:800;">
+                    Solicitar info <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detalle del producto (misma estructura Cala: galería card + info card) -->
+<section class="section" style="padding-top: 38px;">
+    <div class="container">
+        <div class="row g-4">
+            <!-- GALERÍA PREMIUM (sin cambiar imágenes) -->
+            <div class="col-lg-6">
+                <div class="gallery-card">
+                    <div class="main-image">
+                        <img id="producto-imagen-principal"
+                             src="https://images.pexels.com/photos/5638303/pexels-photo-5638303.jpeg?auto=compress&cs=tinysrgb&w=800"
+                             alt="Costa Módulo"
+                             class="img-fluid w-100">
+                    </div>
+
+                    <div class="thumbs">
+                        <div class="row g-2" id="galeria-imagenes">
+                            <div class="col-3">
+                                <div class="thumb is-active">
+                                    <img class="thumbnail-img" alt="vista 1"
+                                         style="cursor:pointer;"
+                                         data-img="https://images.pexels.com/photos/5638302/pexels-photo-5638302.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                         src="https://images.pexels.com/photos/5638302/pexels-photo-5638302.jpeg?auto=compress&cs=tinysrgb&w=200">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="thumb">
+                                    <img class="thumbnail-img" alt="vista 2"
+                                         style="cursor:pointer;"
+                                         data-img="https://images.pexels.com/photos/5638301/pexels-photo-5638301.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                         src="https://images.pexels.com/photos/5638301/pexels-photo-5638301.jpeg?auto=compress&cs=tinysrgb&w=200">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="thumb">
+                                    <img class="thumbnail-img" alt="vista 3"
+                                         style="cursor:pointer;"
+                                         data-img="https://images.pexels.com/photos/5638298/pexels-photo-5638298.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                         src="https://images.pexels.com/photos/5638298/pexels-photo-5638298.jpeg?auto=compress&cs=tinysrgb&w=200">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="thumb">
+                                    <img class="thumbnail-img" alt="vista 4"
+                                         style="cursor:pointer;"
+                                         data-img="https://images.pexels.com/photos/5638299/pexels-photo-5638299.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                         src="https://images.pexels.com/photos/5638299/pexels-photo-5638299.jpeg?auto=compress&cs=tinysrgb&w=200">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INFO CARD (mantengo tus textos; solo remaquetado igual a Cala) -->
+            <div class="col-lg-6">
+                <div class="info-card">
+                    <h2 class="section-title">Descripción</h2>
+                    <p class="muted">
+                        El sistema Costa es el más versátil de la colección. Diseñado para adaptarse a diferentes sectores, desde tiendas de moda hasta establecimientos gastronómicos. Su estructura modular permite configuraciones infinitas para exhibición media. Ideal para packs, accesorios y colecciones completas.
+                    </p>
+
+                    <div class="mt-3">
+                        <h2 class="section-title">Características técnicas</h2>
+                        <ul class="list-unstyled feature-list mb-0">
+                            <li><i class="fas fa-check me-2"></i> S + estanterías laterales o frontal</li>
+                            <li><i class="fas fa-check me-2"></i> Estantes regulables en altura</li>
+                            <li><i class="fas fa-check me-2"></i> Sistema de iluminación LED integrado</li>
+                            <li><i class="fas fa-check me-2"></i> Base nivelable para suelos irregulares</li>
+                            <li><i class="fas fa-check me-2"></i> Compatible con accesorios (barras, ganchos)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Medidas + Materiales como 2 cards (igual Cala) -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="selector-block h-100">
+                                <h5 class="mb-2" style="font-weight:800;">Medidas</h5>
+                                <p class="mb-0" id="medidas-texto">150 cm ancho<br>50 cm fondo<br>180 cm alto</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="selector-block h-100">
+                                <h5 class="mb-2" style="font-weight:800;">Materiales</h5>
+                                <p class="mb-0">Roble / Nogal<br>Acero lacado<br>Aluminio</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selectores en 2 columnas (igual Cala) -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="selector-block">
+                                <h5 class="mb-1" style="font-weight:800;">Selecciona material</h5>
+                                <div class="material-buttons">
+                                    <div class="material-btn" style="background: #C0C0C0;" data-material="acero" title="Acero lacado"></div>
+                                    <div class="material-btn" style="background: #8B5A2B;" data-material="roble" title="Roble natural"></div>
+                                    <div class="material-btn" style="background: #D2691E;" data-material="nogal" title="Nogal"></div>
+                                    <div class="material-btn" style="background: #FFFFFF; border: 2px solid #ccc;" data-material="blanco" title="Blanco"></div>
+                                    <div class="material-btn" style="background: #000000;" data-material="negro" title="Negro mate"></div>
+                                </div>
+                                <p class="mt-2 mb-0">Material seleccionado: <strong id="material-seleccionado">Acero lacado</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="selector-block">
+                                <h5 class="mb-1" style="font-weight:800;">Selecciona talla</h5>
+                                <div class="size-buttons">
+                                    <button class="size-btn" data-talla="S" data-medidas="100×40×140cm" data-descripcion="Minimal, íntimo, acogedor. Producto focal.">S</button>
+                                    <button class="size-btn active" data-talla="M" data-medidas="150×50×180cm" data-descripcion="Abierto, versátil, equilibrado. Exhibición media.">M</button>
+                                    <button class="size-btn" data-talla="L" data-medidas="200×60×220cm" data-descripcion="Expansivo, envolvente, dominante. Escaparate total.">L</button>
+                                </div>
+                                <p class="mt-2 mb-0" id="descripcion-talla"><small>S: 100×40×140cm | M: 150×50×180cm | L: 200×60×220cm</small></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Precio (igual Cala) -->
+                    <div class="mt-3 price-card">
+                        <span class="price-label">Precio desde</span>
+                        <div class="price-large" id="precio-actual">—</div>
+                        <div class="muted" style="font-size:.9rem;">
+                            IVA no incluido · Consultar plazos de entrega<br>
+                            Precio orientativo. Solo disponible bajo presupuesto.
+                        </div>
+                    </div>
+
+                    <!-- CTA + botones (igual Cala) -->
+                    <div class="mt-3">
+                        <button class="btn-add-to-cart" id="añadir-presupuesto">
+                            <i class="fas fa-file-invoice me-2"></i> Solicitar presupuesto
+                        </button>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <a href="contacto.html" class="btn btn-outline-dark btn-lg" style="border-radius:999px; font-weight:800;">
+                                Solicitar información personalizada
+                            </a>
+                            <a href="coleccion.html" class="btn btn-outline-dark btn-lg" style="border-radius:999px; font-weight:800;">
+                                ← Volver a la colección
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ Compatibles (misma estructura/estilo que Cala) -->
+        <div class="compat-section">
+            <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-3">
+                <div>
+                    <h2 class="section-title mb-1">Piezas y accesorios compatibles</h2>
+                    <p class="muted mb-0">Complementos premium para elevar la exposición (precios orientativos bajo presupuesto).</p>
+                </div>
+                <span class="tag">Colección Costa</span>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="compat-card">
+                        <img class="compat-img" src="https://images.pexels.com/photos/3965545/pexels-photo-3965545.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barra de colgadores Costa">
+                        <div class="compat-body">
+                            <div class="compat-title">Barra de colgadores</div>
+                            <p class="compat-meta">Moda · Accesorio para prendas · Acabado a juego</p>
+                            <div class="compat-price">
+                                <strong>2.900€</strong>
+                                <span class="tag">Accesorio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="compat-card">
+                        <img class="compat-img" src="https://images.pexels.com/photos/5705476/pexels-photo-5705476.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pack de ganchos Costa">
+                        <div class="compat-body">
+                            <div class="compat-title">Pack de ganchos Pro</div>
+                            <p class="compat-meta">Set premium · Distintas medidas · Instalación rápida</p>
+                            <div class="compat-price">
+                                <strong>1.900€</strong>
+                                <span class="tag">Accesorio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="compat-card">
+                        <img class="compat-img" src="https://images.pexels.com/photos/6585602/pexels-photo-6585602.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Estante adicional Costa">
+                        <div class="compat-body">
+                            <div class="compat-title">Estante adicional</div>
+                            <p class="compat-meta">Exhibición media · Regulable · Madera/metal</p>
+                            <div class="compat-price">
+                                <strong>3.900€</strong>
+                                <span class="tag">Pieza</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="compat-card">
+                        <img class="compat-img" src="https://images.pexels.com/photos/5691623/pexels-photo-5691623.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pack Iluminación LED Pro Costa">
+                        <div class="compat-body">
+                            <div class="compat-title">Pack iluminación LED Pro</div>
+                            <p class="compat-meta">Control y escenas · Temperatura ajustable</p>
+                            <div class="compat-price">
+                                <strong>3.900€</strong>
+                                <span class="tag">Accesorio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="contacto.html" class="btn btn-dark btn-lg" style="border-radius:999px; font-weight:900; padding: 12px 26px;">
+                    Solicitar presupuesto con piezas compatibles <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer (igual) -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>VM Concept store</h5>
+                <p>Sistemas modulares de exposición y escaparatismo profesional.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces rápidos</h5>
+                <ul class="footer-links">
+                    <li><a href="coleccion.html">Colección</a></li>
+                    <li><a href="concepto.html">Concepto</a></li>
+                    <li><a href="sectores.html">Sectores</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>InStore - Escaparatismo</h5>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Galileo Galilei 4, Arroyomolinos</p>
+                <p><i class="fas fa-envelope"></i> marketing@e-com.es</p>
+                <p><i class="fas fa-phone"></i> +34 916 123 456</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="copyright">© 2026 VM Concept store - InStore. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+    const imagenesPorTalla = {
+        S: 'image 37_S.png',
+        M: 'https://images.pexels.com/photos/5638303/pexels-photo-5638303.jpeg?auto=compress&cs=tinysrgb&w=800',
+        L: 'image 37_L.png'
+    };
+
+    function cambiarImagenPorTalla(talla) {
+        const imagenPrincipal = document.getElementById('producto-imagen-principal');
+        const nueva = imagenesPorTalla[talla];
+        if (!imagenPrincipal || !nueva) return;
+
+        const anterior = imagenPrincipal.src;
+        imagenPrincipal.style.opacity = '0.25';
+        setTimeout(() => {
+            imagenPrincipal.src = nueva;
+            imagenPrincipal.onerror = () => { imagenPrincipal.src = anterior; };
+            imagenPrincipal.style.opacity = '1';
+        }, 120);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const tallaBtns = document.querySelectorAll('.size-btn');
+        const medidasTexto = document.getElementById('medidas-texto');
+        const descripcionTalla = document.getElementById('descripcion-talla');
+
+        tallaBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tallaBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const talla = this.dataset.talla;
+                const medidas = this.dataset.medidas;
+                const descripcion = this.dataset.descripcion;
+
+                // sincroniza con main.js + precio
+                if (window.productoActual) productoActual.talla = talla;
+                if (typeof actualizarPrecioConSelecciones === 'function') actualizarPrecioConSelecciones();
+
+                if (medidas && medidasTexto) {
+                    // (mantengo tu lógica original, solo la dejo más robusta)
+                    const clean = medidas.replace('cm','');
+                    const parts = clean.split('×');
+                    if (parts.length === 3) {
+                        medidasTexto.innerHTML = `${parts[0]} cm ancho<br>${parts[1]} cm fondo<br>${parts[2]} cm alto`;
+                    } else {
+                        // fallback original por si cambia el formato
+                        medidasTexto.innerHTML = medidas.replace('×', ' cm ancho<br>').replace('×', ' cm fondo<br>') + ' cm alto';
+                    }
+                }
+                if (descripcionTalla && descripcion) {
+                    descripcionTalla.innerHTML = `<small>${descripcion}</small>`;
+                }
+
+                cambiarImagenPorTalla(talla);
+            });
+        });
+
+        // thumbs -> main (estilo Cala: cards + active state)
+        const thumbnails = document.querySelectorAll('.thumbnail-img');
+        const mainImage = document.getElementById('producto-imagen-principal');
+        const thumbWrappers = document.querySelectorAll('.thumb');
+
+        thumbnails.forEach((thumb, idx) => {
+            thumb.addEventListener('click', function() {
+                if (!mainImage) return;
+
+                const url = this.dataset.img || this.src;
+
+                mainImage.style.opacity = '0.25';
+                setTimeout(() => {
+                    mainImage.src = url;
+                    mainImage.style.opacity = '1';
+                }, 120);
+
+                thumbWrappers.forEach(w => w.classList.remove('is-active'));
+                if (thumbWrappers[idx]) thumbWrappers[idx].classList.add('is-active');
+            });
+        });
+    });
+</script>
+</body>
+</html>

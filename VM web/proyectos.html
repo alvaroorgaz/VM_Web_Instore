@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos | VM Concept store</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #c4a484 0%, #a58d7a 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 42px;
+            font-weight: 700;
+            border-radius: 999px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            box-shadow: 0 12px 25px rgba(196, 164, 132, 0.25);
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 35px rgba(196, 164, 132, 0.35);
+            color: #fff;
+        }
+
+        .proyectos-hero {
+            position: relative;
+            min-height: 80vh;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .proyectos-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('Img2.jpg') center/cover;
+            opacity: 0.2;
+            filter: blur(2px);
+        }
+        
+        .proyectos-hero .container { position: relative; z-index: 2; }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(196, 164, 132, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            font-weight: 500;
+            color: #c4a484;
+            margin-bottom: 30px;
+            border: 1px solid rgba(196, 164, 132, 0.4);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .proyectos-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 4.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        
+        .proyectos-hero p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .sector-filters {
+            background: #fff;
+            padding: 30px 0;
+            position: sticky;
+            top: 90px;
+            z-index: 90;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .sector-filters .filters-wrap{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #e0e0e0;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            color: #555;
+            margin: 0;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #c4a484 0%, #a58d7a 100%);
+            border-color: transparent;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 164, 132, 0.3);
+        }
+        
+        .project-card-premium {
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .project-card-premium:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.15);
+        }
+        
+        .project-image-premium {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+        
+        .project-image-premium img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .project-card-premium:hover .project-image-premium img { transform: scale(1.08); }
+        
+        .project-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #c4a484, #a58d7a);
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+        
+        .project-category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .project-overlay-premium {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent);
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .project-card-premium:hover .project-overlay-premium { transform: translateY(0); }
+        
+        .project-overlay-premium h4 { color: #fff; font-size: 1.2rem; margin-bottom: 5px; font-weight: 600; }
+        .project-overlay-premium p { color: rgba(255,255,255,0.8); font-size: 0.8rem; margin: 0; }
+        
+        .project-info-premium { padding: 24px; background: #fff; }
+        
+        .project-info-premium h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+            color: #1a2c3e;
+        }
+        
+        .project-location { color: #c4a484; font-size: 0.85rem; margin-bottom: 12px; }
+        .project-location i { margin-right: 5px; }
+        
+        .project-description { color: #666; font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+        
+        .project-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        .project-tag { background: #f5f5f5; padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; color: #888; }
+        
+        .btn-view-project { display: inline-block; margin-top: 15px; color: #c4a484; font-weight: 600; text-decoration: none; transition: all 0.3s ease; }
+        .btn-view-project i { transition: transform 0.3s ease; }
+        .btn-view-project:hover { color: #a58d7a; }
+        .btn-view-project:hover i { transform: translateX(5px); }
+
+        .stats-showcase-premium {
+            background: linear-gradient(135deg, #f8f8f8 0%, #fff 100%);
+            padding: 60px 0;
+        }
+        .stat-premium-item { text-align: center; padding: 20px; }
+        .stat-premium-number { font-size: 3rem; font-weight: 800; color: #c4a484; font-family: 'Montserrat', sans-serif; }
+        .stat-premium-label { font-size: 0.9rem; color: #666; letter-spacing: 1px; }
+
+        .proyecto-item.is-hidden { display: none !important; }
+
+        @media (max-width: 992px) {
+            .proyectos-hero h1 { font-size: 3rem; }
+            .filter-btn { padding: 6px 18px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .proyectos-hero { min-height: 60vh; }
+            .proyectos-hero h1 { font-size: 2.2rem; }
+            .sector-filters { top: 70px; }
+            .project-info-premium h3 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top navbar-lightmode">
+    <div class="container">
+
+        <!-- ✅ Botón Inicio (premium oscuro) -->
+        <a href="./index.html" class="btn-nav-home" aria-label="Volver a inicio">
+            <i class="fas fa-arrow-left"></i> Inicio
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="./nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="./coleccion.html">Colección</a></li>
+                <li class="nav-item"><a class="nav-link" href="./concepto.html">Concepto</a></li>
+                <li class="nav-item"><a class="nav-link" href="./sectores.html">Sectores</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./proyectos.html">Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="proyectos-hero">
+    <div class="container">
+        <div class="hero-badge" data-aos="fade-up">CASOS DE ÉXITO</div>
+        <h1 data-aos="fade-up" data-aos-delay="100">Proyectos</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Espacios que ya confían en VM Concept store<br>Descubre cómo hemos transformado tiendas y marcas líderes</p>
+    </div>
+</section>
+
+<div class="sector-filters">
+    <div class="container">
+        <div class="filters-wrap">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="fashion">Fashion</button>
+            <button class="filter-btn" data-filter="beauty">Beauty</button>
+            <button class="filter-btn" data-filter="gastronomia">Gastronomía</button>
+            <button class="filter-btn" data-filter="luxury">Luxury</button>
+        </div>
+    </div>
+</div>
+
+<section class="section" style="padding-top: 60px;">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-subtitle">TRABAJOS REALIZADOS</span>
+            <h2 class="section-title">Proyectos destacados</h2>
+            <div class="divider"></div>
+            <p class="lead mt-3">Más de 500 proyectos realizados para marcas que confían en nuestra experiencia</p>
+        </div>
+
+        <div class="row g-4" id="proyectos-grid">
+
+            <!-- NEW BALANCE -->
+            <div class="col-lg-4 col-md-6 proyecto-item" data-category="fashion" data-aos="fade-up">
+                <div class="project-card-premium">
+                    <div class="project-image-premium">
+                        <img src="image newB.jpg" alt="New Balance">
+                        <div class="project-badge">Completado 2025</div>
+                        <div class="project-category-badge">Fashion</div>
+                        <div class="project-overlay-premium">
+                            <h4>New Balance</h4>
+                            <p>Madrid · Lifestyle Collection</p>
+                        </div>
+                    </div>
+                    <div class="project-info-premium">
+                        <h3>New Balance</h3>
+                        <div class="project-location"><i class="fas fa-map-marker-alt"></i> Madrid</div>
+                        <p class="project-description">Espacio retail contemporáneo y urbano para Lifestyle Collection.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Retail</span>
+                            <span class="project-tag">Lifestyle</span>
+                            <span class="project-tag">Producción</span>
+                        </div>
+                        <a href="proyecto-boutique-soho.html" class="btn-view-project">Ver proyecto completo <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lancôme -->
+            <div class="col-lg-4 col-md-6 proyecto-item" data-category="beauty" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-card-premium">
+                    <div class="project-image-premium">
+                        <img src="Img7.jpg" alt="Lancôme">
+                        <div class="project-badge">Completado 2024</div>
+                        <div class="project-category-badge">Beauty</div>
+                        <div class="project-overlay-premium">
+                            <h4>Lancôme</h4>
+                            <p>Madrid · Beauty Tech House</p>
+                        </div>
+                    </div>
+                    <div class="project-info-premium">
+                        <h3>Lancôme</h3>
+                        <div class="project-location"><i class="fas fa-map-marker-alt"></i> Madrid</div>
+                        <p class="project-description">Pop-up Beauty Tech House: lujo, precisión y tecnología.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Pop-up</span>
+                            <span class="project-tag">Beauty Tech</span>
+                            <span class="project-tag">Producción</span>
+                        </div>
+                        <a href="proyecto-perfumeria-gal.html" class="btn-view-project">Ver proyecto completo <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAHOU -->
+            <div class="col-lg-4 col-md-6 proyecto-item" data-category="gastronomia" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-card-premium">
+                    <div class="project-image-premium">
+                        <img src="image mahou.jpg" alt="MAHOU - Cómplices de Mahou">
+                        <div class="project-badge">Completado 2025</div>
+                        <div class="project-category-badge">Gastronomía</div>
+                        <div class="project-overlay-premium">
+                            <h4>MAHOU</h4>
+                            <p>Decoración de salas · “Cómplices de Mahou”</p>
+                        </div>
+                    </div>
+                    <div class="project-info-premium">
+                        <h3>MAHOU</h3>
+                        <div class="project-location"><i class="fas fa-map-marker-alt"></i> Nacional</div>
+                        <p class="project-description">Decoración efímera e itinerante para conciertos: personalización, branding y tiempos récord.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Branding</span>
+                            <span class="project-tag">Eventos</span>
+                            <span class="project-tag">Producción</span>
+                        </div>
+                        <a href="proyecto-delishop.html" class="btn-view-project">Ver proyecto completo <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRADA -->
+            <div class="col-lg-4 col-md-6 proyecto-item" data-category="beauty" data-aos="fade-up">
+                <div class="project-card-premium">
+                    <div class="project-image-premium">
+                        <img src="image prada.png" alt="PRADA - Prada Paradigme">
+                        <div class="project-badge">Completado 2025</div>
+                        <div class="project-category-badge">Beauty</div>
+                        <div class="project-overlay-premium">
+                            <h4>PRADA</h4>
+                            <p>Madrid · Espacio efímero</p>
+                        </div>
+                    </div>
+                    <div class="project-info-premium">
+                        <h3>PRADA</h3>
+                        <div class="project-location"><i class="fas fa-map-marker-alt"></i> Madrid</div>
+                        <p class="project-description">Experiencia de marca y diseño retail en un espacio efímero.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Luxury</span>
+                            <span class="project-tag">Producción</span>
+                            <span class="project-tag">Retail Experience</span>
+                        </div>
+                        <a href="proyecto-concept-store.html" class="btn-view-project">Ver proyecto completo <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUAREZ -->
+            <div class="col-lg-4 col-md-6 proyecto-item" data-category="luxury" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-card-premium">
+                    <div class="project-image-premium">
+                        <img src="image suarez.jpg" alt="SUAREZ - Winter Holidays">
+                        <div class="project-badge">Completado 2024</div>
+                        <div class="project-category-badge">Luxury</div>
+                        <div class="project-overlay-premium">
+                            <h4>SUAREZ</h4>
+                            <p>Escaparates Navidad · Winter Holidays</p>
+                        </div>
+                    </div>
+                    <div class="project-info-premium">
+                        <h3>SUAREZ</h3>
+                        <div class="project-location"><i class="fas fa-map-marker-alt"></i> España</div>
+                        <p class="project-description">Campaña navideña “Winter Holidays”: escenas únicas, elegancia y conexión con el cliente.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Escaparates</span>
+                            <span class="project-tag">Navidad</span>
+                            <span class="project-tag">Producción</span>
+                        </div>
+                        <a href="proyecto-joyeria-oriol.html" class="btn-view-project">Ver proyecto completo <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BURBERRY -->
+            <div class="col-lg-4 col-md-6 proyecto-item" data-category="fashion" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-card-premium">
+                    <div class="project-image-premium">
+                        <img src="image burberry.jpg" alt="BURBERRY">
+                        <div class="project-badge">Completado 2025</div>
+                        <div class="project-category-badge">Fashion</div>
+                        <div class="project-overlay-premium">
+                            <h4>BURBERRY</h4>
+                            <p>Escaparatismo · Boutiques internacionales</p>
+                        </div>
+                    </div>
+                    <div class="project-info-premium">
+                        <h3>BURBERRY</h3>
+                        <div class="project-location"><i class="fas fa-map-marker-alt"></i> Europa</div>
+                        <p class="project-description">Producción e instalación de escaparates, mobiliario y decoración para puntos de venta.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Escaparatismo</span>
+                            <span class="project-tag">Producción</span>
+                            <span class="project-tag">Instalación</span>
+                        </div>
+                        <a href="proyecto-flagship-paris.html" class="btn-view-project">Ver proyecto completo <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="contacto.html" class="btn-primary-custom">¿Tienes un proyecto? Hablemos <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-showcase-premium">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6" data-aos="fade-up">
+                <div class="stat-premium-item">
+                    <div class="stat-premium-number">500+</div>
+                    <div class="stat-premium-label">Proyectos realizados</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-premium-item">
+                    <div class="stat-premium-number">15+</div>
+                    <div class="stat-premium-label">Años de experiencia</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-premium-item">
+                    <div class="stat-premium-number">8</div>
+                    <div class="stat-premium-label">Sectores especializados</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-premium-item">
+                    <div class="stat-premium-number">100%</div>
+                    <div class="stat-premium-label">Satisfacción garantizada</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>VM Concept store</h5>
+                <p>Sistemas modulares de exposición y escaparatismo profesional.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces rápidos</h5>
+                <ul class="footer-links">
+                    <li><a href="coleccion.html">Colección</a></li>
+                    <li><a href="concepto.html">Concepto</a></li>
+                    <li><a href="sectores.html">Sectores</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>InStore - Escaparatismo</h5>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Galileo Galilei 4, Arroyomolinos</p>
+                <p><i class="fas fa-envelope"></i> marketing@e-com.es</p>
+                <p><i class="fas fa-phone"></i> +34 916 123 456</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="copyright">© 2026 VM Concept store - InStore. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="main.js"></script>
+<script>
+    if (window.AOS) AOS.init({ duration: 800, once: true, offset: 100 });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.proyecto-item');
+
+    function applyFilter(filterValue) {
+        projectItems.forEach(item => {
+            const itemCat = (item.dataset.category || '').toLowerCase();
+            const show = (filterValue === 'all' || itemCat === filterValue);
+            item.classList.toggle('is-hidden', !show);
+        });
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilter((btn.dataset.filter || 'all').toLowerCase());
+        });
+    });
+
+    applyFilter('all');
+</script>
+</body>
+</html>

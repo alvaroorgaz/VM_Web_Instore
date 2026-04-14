@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concepto | VM Concept store</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================================
+           CONCEPTO (premium)
+           - Breadcrumb oscuro
+           - Fotos "tipo proyectos" sin sección de destacados
+           ========================================================= */
+
+        /* Breadcrumb oscuro (por si no está en style.css) */
+        .breadcrumb-wrap{
+            background: rgba(10,10,12,0.92) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+            margin-top: -1px;
+        }
+        .breadcrumb, .breadcrumb .breadcrumb-item, .breadcrumb .breadcrumb-item a{
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .breadcrumb .breadcrumb-item a{ text-decoration:none; }
+        .breadcrumb .breadcrumb-item a:hover{ color:#fff !important; text-decoration: underline; }
+        .breadcrumb-item + .breadcrumb-item::before{ color: rgba(255,255,255,0.55) !important; }
+        .breadcrumb .breadcrumb-item.active{ color: rgba(255,255,255,0.70) !important; }
+
+        /* Hero */
+        .concept-hero {
+            position: relative;
+            min-height: 72vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .concept-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.pexels.com/photos/5638302/pexels-photo-5638302.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;
+            opacity: 0.35;
+            filter: brightness(0.7);
+            transform: scale(1.02);
+        }
+
+        .concept-hero::after{
+            content:"";
+            position:absolute;
+            inset:-40px;
+            background:
+              radial-gradient(900px 450px at 20% 30%, rgba(196,164,132,.18), transparent 60%),
+              radial-gradient(700px 380px at 85% 25%, rgba(22,33,62,.35), transparent 55%),
+              radial-gradient(800px 500px at 50% 90%, rgba(255,255,255,.06), transparent 60%);
+            pointer-events:none;
+        }
+
+        .concept-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 940px;
+            padding: 0 20px;
+        }
+
+        .concept-kicker{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(196,164,132,0.18);
+            border: 1px solid rgba(196,164,132,0.35);
+            color: #ffe9d0;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: .8rem;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        .concept-hero h1 {
+            font-size: 4.6rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 14px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .concept-hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.92);
+            margin-bottom: 26px;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+        }
+
+        .hero-cta-row{
+            display:flex;
+            gap:12px;
+            justify-content:center;
+            flex-wrap: wrap;
+        }
+
+        /* Filosofía */
+        .philosophy-section {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .philosophy-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fbfaf8 100%);
+            border-radius: 30px;
+            padding: 42px;
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 1px solid rgba(196,164,132,0.16);
+            box-shadow: 0 14px 45px rgba(0,0,0,0.06);
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.1);
+            border-color: rgba(196,164,132,0.30);
+        }
+
+        .philosophy-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(196,164,132,.14), rgba(165,141,122,.10));
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .philosophy-icon i {
+            font-size: 2.4rem;
+            color: #c4a484;
+        }
+
+        .philosophy-card h3 {
+            font-size: 1.55rem;
+            margin-bottom: 14px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color:#1a2c3e;
+        }
+
+        .philosophy-card p {
+            color: #5a5a5a;
+            line-height: 1.8;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* Métricas */
+        .concept-stats{
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 70px 0;
+            position: relative;
+            overflow:hidden;
+        }
+        .concept-stats::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:
+              radial-gradient(800px 400px at 10% 20%, rgba(196,164,132,.10), transparent 60%),
+              radial-gradient(900px 500px at 90% 80%, rgba(255,255,255,.06), transparent 60%);
+            pointer-events:none;
+        }
+        .concept-stat{
+            text-align:center;
+            position:relative;
+            z-index:1;
+            padding: 14px 10px;
+        }
+        .concept-stat .num{
+            font-family:'Montserrat',sans-serif;
+            font-weight:900;
+            font-size: 3rem;
+            color:#c4a484;
+            margin-bottom: 6px;
+        }
+        .concept-stat .label{
+            color: rgba(255,255,255,0.86);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        .concept-visuals{
+            background: linear-gradient(135deg, #f8f8f8 0%, #fff 100%);
+            padding: 100px 0;
+        }
+
+        .visual-card{
+            position: relative;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.10);
+            border: 1px solid rgba(0,0,0,0.06);
+            height: 100%;
+            transition: transform .35s ease, box-shadow .35s ease;
+            background:#000;
+        }
+        .visual-card:hover{
+            transform: translateY(-10px);
+            box-shadow: 0 34px 70px rgba(0,0,0,0.14);
+        }
+
+        .visual-card img{
+            width:100%;
+            height: 330px;
+            object-fit: cover;
+            display:block;
+            opacity: .92;
+            transition: transform .8s ease, opacity .3s ease;
+        }
+        .visual-card:hover img{
+            transform: scale(1.06);
+            opacity: 1;
+        }
+
+        .visual-overlay{
+            position:absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.08) 55%, transparent 100%);
+            pointer-events:none;
+        }
+
+        .visual-caption{
+            position:absolute;
+            left: 22px;
+            bottom: 18px;
+            right: 22px;
+            color:#fff;
+            z-index:2;
+            display:flex;
+            align-items:flex-end;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .visual-caption .title{
+            font-family:'Montserrat',sans-serif;
+            font-weight:900;
+            letter-spacing: .4px;
+            margin:0;
+            font-size: 1.05rem;
+        }
+        .visual-caption .meta{
+            margin:0;
+            color: rgba(255,255,255,0.80);
+            font-family:'Poppins',sans-serif;
+            font-size: .9rem;
+        }
+        .visual-chip{
+            display:inline-flex;
+            align-items:center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(196,164,132,0.18);
+            border: 1px solid rgba(196,164,132,0.28);
+            color: #ffe9d0;
+            font-weight: 800;
+            font-size: .72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: #fff;
+            padding: 100px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-year {
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .timeline-year span {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #c4a484;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-left: 30px;
+            border-left: 3px solid #c4a484;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            color:#1a2c3e;
+        }
+
+        .timeline-content p {
+            color: #5a5a5a;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            margin:0;
+        }
+
+        /* CTA */
+        .cta-concept {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-concept h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-concept p {
+            font-size: 1.1rem;
+            margin-bottom: 26px;
+            opacity: 0.92;
+            font-family:'Poppins',sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .concept-hero h1 { font-size: 3rem; }
+            .concept-stat .num{ font-size: 2.3rem; }
+            .visual-card img{ height: 260px; }
+            .timeline-item { flex-direction: column; gap: 15px; }
+            .timeline-year { text-align: left; }
+            .timeline-content { padding-left: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .concept-hero h1 { font-size: 2.25rem; }
+            .concept-hero p { font-size: 1rem; }
+            .philosophy-card { padding: 30px; }
+            .cta-concept h2 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+
+        <!-- ✅ Botón Inicio (premium oscuro) en páginas internas -->
+        <a href="./index.html" class="btn-nav-home" aria-label="Volver a inicio">
+            <i class="fas fa-arrow-left"></i> Inicio
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="./nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="./coleccion.html">Colección</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./concepto.html">Concepto</a></li>
+                <li class="nav-item"><a class="nav-link" href="./sectores.html">Sectores</a></li>
+                <li class="nav-item"><a class="nav-link" href="./proyectos.html">Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Breadcrumb (oscuro, pegado a navbar) -->
+<section class="breadcrumb-wrap py-3">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="./index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Concepto</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Hero -->
+<section class="concept-hero">
+    <div class="concept-hero-content">
+        <div class="concept-kicker" data-aos="fade-up">
+            <i class="fa-solid fa-gem"></i> Diseño · Retail · Experiencia
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="50">El concepto</h1>
+        <p data-aos="fade-up" data-aos-delay="120">
+            Diseñamos escaparatismo y mobiliario comercial de lujo con una idea clara: <strong>convertir cada exposición en una historia</strong>.
+            Sistemas modulares, materiales nobles y detalle extremo para que tu marca se sienta — y se recuerde.
+        </p>
+        <div class="hero-cta-row" data-aos="fade-up" data-aos-delay="200">
+            <a href="./coleccion.html" class="btn-outline-custom" style="border-color:#c4a484; color:#fff;">
+                Ver colección <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+            <a href="./contacto.html" class="btn-primary-custom">
+                Solicitar asesoramiento <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Filosofía -->
+<section class="philosophy-section">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-subtitle">NUESTRA FILOSOFÍA</span>
+            <h2 class="section-title" style="font-family: 'Montserrat', sans-serif; font-weight: 900;">
+                Lujo funcional para el retail actual
+            </h2>
+            <div class="divider"></div>
+            <p class="lead mt-3">
+                En VM Concept store diseñamos <strong>espacios de venta</strong> y <strong>sistemas de exposición</strong> que elevan la percepción de marca,
+                mejoran la lectura del producto y crean una experiencia coherente en tienda.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="philosophy-card">
+                    <div class="philosophy-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Identidad mediterránea</h3>
+                    <p>Calma, luz y proporción. Una estética atemporal que permite que el producto sea el protagonista y la marca respire con elegancia.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="philosophy-card">
+                    <div class="philosophy-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Materiales nobles</h3>
+                    <p>Selección rigurosa de maderas, metales y acabados para una presencia premium y una durabilidad pensada para el uso real en tienda.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="philosophy-card">
+                    <div class="philosophy-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>Modularidad inteligente</h3>
+                    <p>Sistemas que crecen contigo: reconfigura, amplía y adapta por campañas, colecciones o cambios de layout sin rehacer todo el espacio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Métricas -->
+<section class="concept-stats">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3" data-aos="fade-up">
+                <div class="concept-stat">
+                    <div class="num">500+</div>
+                    <div class="label">Proyectos</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="concept-stat">
+                    <div class="num">15+</div>
+                    <div class="label">Años</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="concept-stat">
+                    <div class="num">8</div>
+                    <div class="label">Sectores</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="concept-stat">
+                    <div class="num">100%</div>
+                    <div class="label">Enfoque premium</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fotos -->
+<section class="concept-visuals">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-subtitle">NUESTRO ESTILO</span>
+            <h2 class="section-title" style="font-family:'Montserrat',sans-serif; font-weight:900;">Una estética reconocible</h2>
+            <div class="divider"></div>
+            <p class="lead mt-3">
+                Referencias visuales del tipo de espacios y acabados que construimos: lujo, precisión y lectura clara del producto.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="visual-card">
+                    <img src="image prada.png" alt="Referencia de proyecto 1">
+                    <div class="visual-overlay"></div>
+                    <div class="visual-caption">
+                        <div>
+                            <p class="title">Espacios efímeros</p>
+                            <p class="meta">Escaparate · Marca · Impacto</p>
+                        </div>
+                        <span class="visual-chip"><i class="fa-solid fa-sparkles"></i> premium</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="visual-card">
+                    <img src="Img7.jpg" alt="Referencia de proyecto 2">
+                    <div class="visual-overlay"></div>
+                    <div class="visual-caption">
+                        <div>
+                            <p class="title">Luz y producto</p>
+                            <p class="meta">Iluminación · Jerarquía · Detalle</p>
+                        </div>
+                        <span class="visual-chip"><i class="fa-solid fa-lightbulb"></i> luz</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="visual-card">
+                    <img src="image newB.jpg" alt="Referencia de proyecto 3">
+                    <div class="visual-overlay"></div>
+                    <div class="visual-caption">
+                        <div>
+                            <p class="title">Retail modular</p>
+                            <p class="meta">Sistema · Configuración · Campaña</p>
+                        </div>
+                        <span class="visual-chip"><i class="fa-solid fa-cubes"></i> modular</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-subtitle">TRAYECTORIA</span>
+            <h2 class="section-title">De taller a flagship</h2>
+            <div class="divider"></div>
+            <p class="lead mt-3">Una evolución constante: mejorar procesos, elevar acabados y diseñar sistemas más flexibles para el retail premium.</p>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+            <div class="timeline-year"><span>2010</span></div>
+            <div class="timeline-content">
+                <h4>Arrancamos con una obsesión: el detalle</h4>
+                <p>Comenzamos como InStore creando escaparatismo y mobiliario comercial con foco en calidad, montaje y precisión en obra.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="timeline-year"><span>2015</span></div>
+            <div class="timeline-content">
+                <h4>Primeros sistemas modulares</h4>
+                <p>Convertimos piezas “a medida” en soluciones escalables: módulos, accesorios y configuraciones para campañas y rotación de producto.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="timeline-year"><span>2020</span></div>
+            <div class="timeline-content">
+                <h4>Retail premium y experiencia</h4>
+                <p>Integramos iluminación, seguridad y narrativa visual: el producto no solo se expone, se presenta como una experiencia.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="timeline-year"><span>2025</span></div>
+            <div class="timeline-content">
+                <h4>Nace VM Concept store</h4>
+                <p>Reunimos nuestra experiencia en una propuesta clara: colección, proyectos y sistemas premium para marcas que buscan diferenciarse.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-concept">
+    <div class="container">
+        <h2 data-aos="fade-up">¿Hablamos de tu próxima instalación?</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Cuéntanos tu marca, tu espacio y tu objetivo. Te proponemos un sistema de exposición y un enfoque de escaparatismo alineados con tu identidad.</p>
+        <a href="./contacto.html" class="btn-primary-custom" data-aos="fade-up" data-aos-delay="200">
+            Solicitar información <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>VM Concept store</h5>
+                <p>Sistemas modulares de exposición y escaparatismo profesional.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces rápidos</h5>
+                <ul class="footer-links">
+                    <li><a href="./coleccion.html">Colección</a></li>
+                    <li><a href="./concepto.html">Concepto</a></li>
+                    <li><a href="./sectores.html">Sectores</a></li>
+                    <li><a href="./proyectos.html">Proyectos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>InStore - Escaparatismo</h5>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Galileo Galilei 4, Arroyomolinos</p>
+                <p><i class="fas fa-envelope"></i> marketing@e-com.es</p>
+                <p><i class="fas fa-phone"></i> +34 916 123 456</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="copyright">© 2026 VM Concept store - InStore. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="main.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+</script>
+</body>
+</html>

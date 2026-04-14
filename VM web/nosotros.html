@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | VM Concept store - INSTORE</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root{
+      --brand:#c4a484;
+      --brand2:#a58d7a;
+      --dark:#1a2c3e;
+      --bgDark: rgba(10,10,12,0.92);
+    }
+
+    .about-hero{
+      position: relative;
+      min-height: 68vh;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 45%, #16213e 100%);
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      padding: 72px 0 56px;
+    }
+    .about-hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: url('nosotros1.jpg') center/cover no-repeat;
+      opacity:.16;
+      filter: blur(1px) brightness(.85);
+      transform: scale(1.03);
+    }
+    .about-hero::after{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      background:
+        radial-gradient(900px 450px at 20% 20%, rgba(196,164,132,.18), transparent 60%),
+        radial-gradient(900px 500px at 90% 90%, rgba(255,255,255,.05), transparent 60%);
+      pointer-events:none;
+    }
+    .about-hero .container{ position:relative; z-index:2; }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(196,164,132,.18);
+      border: 1px solid rgba(196,164,132,.30);
+      color: #ffe9d0;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: .78rem;
+      backdrop-filter: blur(10px);
+    }
+    .about-hero h1{
+      margin: 16px 0 12px;
+      font-family:'Montserrat',sans-serif;
+      font-weight: 900;
+      color:#fff;
+      letter-spacing: -0.02em;
+      font-size: 4rem;
+    }
+    .about-hero p{
+      color: rgba(255,255,255,.90);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin:0;
+      max-width: 900px;
+    }
+    @media (max-width: 768px){
+      .about-hero{ padding: 60px 0 46px; min-height: 62vh; }
+      .about-hero h1{ font-size: 2.4rem; }
+      .about-hero p{ font-size: 1rem; }
+    }
+
+    .stats-strip{
+      background: #fff;
+      padding: 46px 0;
+      border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+    .stat-box{
+      background: linear-gradient(135deg, rgba(196,164,132,.10), rgba(165,141,122,.06));
+      border: 1px solid rgba(196,164,132,.18);
+      border-radius: 22px;
+      padding: 18px 18px;
+      height: 100%;
+    }
+    .stat-num{
+      font-family:'Montserrat',sans-serif;
+      font-weight: 900;
+      font-size: 2.1rem;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+    .stat-label{
+      color:#6b7280;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      font-size: .85rem;
+      margin:0;
+    }
+
+    .about-blocks{
+      padding: 90px 0;
+      background: linear-gradient(135deg, #f8f8f8 0%, #fff 100%);
+    }
+    .about-block{
+      display:flex;
+      gap: 34px;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+    .about-block.reverse{ flex-direction: row-reverse; }
+    .about-image{
+      flex: 1;
+      border-radius: 28px;
+      overflow:hidden;
+      box-shadow: 0 22px 48px rgba(0,0,0,.10);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .about-image img{
+      width:100%;
+      height: 100%;
+      display:block;
+      object-fit: cover;
+      transition: transform .8s ease;
+      min-height: 320px;
+    }
+    .about-image:hover img{ transform: scale(1.05); }
+    .about-content{
+      flex: 1;
+      padding: 10px 6px;
+    }
+    .pill{
+      display:inline-block;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#fff;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .about-content h2{
+      font-family:'Montserrat',sans-serif;
+      font-weight: 900;
+      color: var(--dark);
+      margin: 0 0 12px;
+      font-size: 2.2rem;
+    }
+    .about-content p{
+      margin:0;
+      color:#5a5a5a;
+      line-height: 1.85;
+      font-family:'Poppins',sans-serif;
+      font-size: 1.02rem;
+    }
+    .about-list{
+      margin: 18px 0 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+    }
+    .about-list li{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      color:#4b5563;
+      line-height: 1.55;
+    }
+    .about-list i{
+      color: var(--brand);
+      margin-top: 3px;
+    }
+    @media (max-width: 992px){
+      .about-block, .about-block.reverse{ flex-direction: column; }
+      .about-image img{ min-height: 240px; }
+      .about-content h2{ font-size: 1.7rem; }
+    }
+
+    .workshops{
+      background:#fff;
+      padding: 90px 0;
+    }
+    .section-head{
+      text-align:center;
+      margin-bottom: 42px;
+    }
+    .section-head .subtitle{
+      color:#6b7280;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: .85rem;
+    }
+    .section-head h2{
+      font-family:'Montserrat',sans-serif;
+      font-weight: 900;
+      color: var(--dark);
+      font-size: 2.4rem;
+      margin: 8px 0 10px;
+    }
+    .section-head p{
+      margin:0 auto;
+      max-width: 900px;
+      color:#5a5a5a;
+      line-height: 1.8;
+    }
+
+    .work-card{
+      background: #fff;
+      border-radius: 26px;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 14px 40px rgba(0,0,0,.08);
+      padding: 22px;
+      height:100%;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .work-card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 22px 54px rgba(0,0,0,.12);
+    }
+    .work-title{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .work-title h3{
+      margin:0;
+      font-family:'Montserrat',sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--dark);
+    }
+    .work-tag{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(196,164,132,.14);
+      border: 1px solid rgba(196,164,132,.24);
+      color: #6b4f3d;
+      white-space: nowrap;
+    }
+    .machine-list{
+      margin: 0;
+      padding-left: 18px;
+      color:#4b5563;
+      line-height: 1.7;
+    }
+
+    .about-cta{
+      background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+      color:#fff;
+      padding: 80px 0;
+      text-align:center;
+    }
+    .about-cta h2{
+      font-family:'Montserrat',sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      margin:0 0 12px;
+    }
+    .about-cta p{
+      opacity:.92;
+      margin:0 auto 22px;
+      max-width: 900px;
+      line-height: 1.8;
+      font-family:'Poppins',sans-serif;
+    }
+    @media (max-width: 768px){
+      .about-cta h2{ font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="./index.html">
+      <span class="vm">VM</span> <span class="concept-store">Concept store</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="./nosotros.html">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="./coleccion.html">Colección</a></li>
+        <li class="nav-item"><a class="nav-link" href="./concepto.html">Concepto</a></li>
+        <li class="nav-item"><a class="nav-link" href="./sectores.html">Sectores</a></li>
+        <li class="nav-item"><a class="nav-link" href="./proyectos.html">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="container">
+    <div class="kicker" data-aos="fade-up">
+      <i class="fa-solid fa-award"></i> HISTORIA
+    </div>
+    <!-- ✅ CORREGIDO: INSTORE -->
+    <h1 data-aos="fade-up" data-aos-delay="80">Somos INSTORE</h1>
+    <p data-aos="fade-up" data-aos-delay="160">
+      Somos un equipo de profesionales multidisciplinario, comprometido con la excelencia en cada proyecto.
+      Diseñamos, fabricamos e instalamos soluciones integrales para el retail con enfoque premium y visión 360º.
+    </p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="stat-box">
+          <div class="stat-num">+30</div>
+          <p class="stat-label">Años de experiencia</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-box">
+          <div class="stat-num">+4.000</div>
+          <p class="stat-label">Proyectos realizados</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-box">
+          <div class="stat-num">X360</div>
+          <p class="stat-label">Solución integral retail</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCKS -->
+<section class="about-blocks">
+  <div class="container">
+
+    <div class="about-block" data-aos="fade-up">
+      <div class="about-image">
+        <img src="nosotros1.jpg" alt="Más de 30 años de experiencia">
+      </div>
+      <div class="about-content">
+        <span class="pill">+30 años</span>
+        <h2>Experiencia que se nota en el resultado</h2>
+        <p>
+          Con más de 30 años de experiencia, hemos pasado de especializarnos en escaparatismo y decoración de tiendas
+          a convertirnos en líderes en soluciones integrales para el retail.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-block reverse" data-aos="fade-up">
+      <div class="about-image">
+        <img src="nosotros2.jpg" alt="Garantía y calidad con talleres propios">
+      </div>
+      <div class="about-content">
+        <span class="pill">Garantía y calidad</span>
+        <h2>Talleres propios, control total</h2>
+        <p>
+          Con talleres propios de carpintería, cerrajería, rotulación e impresión,
+          garantizamos una calidad superior y un servicio ágil.
+        </p>
+        <ul class="about-list">
+          <li><i class="fas fa-check-circle"></i> Coordinación real entre diseño, fabricación e instalación</li>
+          <li><i class="fas fa-check-circle"></i> Acabados consistentes y control de calidad</li>
+          <li><i class="fas fa-check-circle"></i> Plazos más fiables y respuesta rápida</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-block" data-aos="fade-up">
+      <div class="about-image">
+        <img src="nosotros3.jpg" alt="Europa y Reino Unido">
+      </div>
+      <div class="about-content">
+        <span class="pill">Europa & Reino Unido</span>
+        <h2>Gestión integral desde Madrid</h2>
+        <p>
+          Desde 2013, con sede en Madrid, gestionamos proyectos de principio a fin,
+          incluyendo integraciones digitales de última generación.
+        </p>
+        <ul class="about-list">
+          <li><i class="fas fa-check-circle"></i> Coordinación de obra y fabricación</li>
+          <li><i class="fas fa-check-circle"></i> Estandarización para despliegues multi-tienda</li>
+          <li><i class="fas fa-check-circle"></i> Visión global con ejecución local</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-block reverse" data-aos="fade-up">
+      <div class="about-image">
+        <img src="nosotros4.jpg" alt="Solución X360">
+      </div>
+      <div class="about-content">
+        <span class="pill">Solución X360</span>
+        <h2>Experiencias que convierten</h2>
+        <p>
+          Nuestra solución X360 para el retail crea experiencias impactantes para los clientes,
+          convirtiéndonos en un socio de confianza en la gestión de proyectos de alto impacto.
+        </p>
+        <ul class="about-list">
+          <li><i class="fas fa-check-circle"></i> Concepto, diseño y producción</li>
+          <li><i class="fas fa-check-circle"></i> Integración de elementos gráficos y digitales</li>
+          <li><i class="fas fa-check-circle"></i> Implantación y mantenimiento</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="workshops">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="subtitle">CAPACIDAD PRODUCTIVA</div>
+      <h2>Talleres y maquinaria</h2>
+      <p>Fabricación interna para asegurar control, rapidez y calidad en cada fase.</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="about-image" style="margin-bottom:14px;">
+          <img src="nosotros5.jpg" alt="Taller de carpintería">
+        </div>
+        <div class="work-card">
+          <div class="work-title">
+            <h3>Taller de carpintería</h3>
+            <span class="work-tag">Fabricación</span>
+          </div>
+          <ul class="machine-list">
+            <li>Canteadora HÄRNNETT BT</li>
+            <li>Sierra de corte Robland Z500-X3</li>
+            <li>Sierra de corte SAWSTOP AIM</li>
+            <li>CNC TEC-CAM 3306 / TM 2040</li>
+            <li>Cabina de pintura</li>
+            <li>Horno de secado</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="work-card" style="height:100%;">
+          <div class="work-title">
+            <h3>Taller de metal</h3>
+            <span class="work-tag">Estructuras</span>
+          </div>
+          <ul class="machine-list">
+            <li>Sierra de corte Stayer SN 1470</li>
+            <li>Sierra de corte Optimum S 275 NV</li>
+            <li>Taladro mesa IMPORT TR-200M</li>
+            <li>Soldadora MIG STAR 250</li>
+            <li>Máquina de soldar MIG MAG 300</li>
+            <li>Máquina de soldar TIG 200 P</li>
+            <li>Máquina de corte</li>
+          </ul>
+
+          <hr>
+
+          <div class="work-title">
+            <h3>Producción gráfica</h3>
+            <span class="work-tag">Branding</span>
+          </div>
+          <ul class="machine-list">
+            <li>Impresora HP LATEX 560 ECO</li>
+            <li>Impresora Mimaki UJV55 320 cm. UV</li>
+            <li>Impresora UV directa Mimaki JFX500 Gran formato 210*310 cm</li>
+            <li>Sello laminado – Base 62</li>
+            <li>Plotter Summa S2/160</li>
+          </ul>
+
+          <hr>
+
+          <div class="work-title">
+            <h3>Almacén</h3>
+            <span class="work-tag">Logística</span>
+          </div>
+          <ul class="machine-list">
+            <li>Elevador Fiat 4,2 mts. 2.500 kg</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-12" data-aos="fade-up">
+        <div class="about-block" style="margin-bottom:0;">
+          <div class="about-image">
+            <img src="nosotros6.jpg" alt="Corte y mecanizado">
+          </div>
+          <div class="about-content">
+            <span class="pill">Corte y mecanizado</span>
+            <h2>Precisión industrial para acabados premium</h2>
+            <p>
+              Corte y mecanizado con maquinaria especializada para garantizar repetibilidad, precisión y calidad de acabado
+              en proyectos de alto nivel.
+            </p>
+            <ul class="about-list">
+              <li><i class="fas fa-check-circle"></i> Sierra de mesa Robland Z320</li>
+              <li><i class="fas fa-check-circle"></i> Láser 1810 / 1.900×1.100 mm</li>
+              <li><i class="fas fa-check-circle"></i> Mesa de corte Univer – SUP 145</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about-cta">
+  <div class="container">
+    <h2 data-aos="fade-up">¿Hablamos de tu próximo proyecto?</h2>
+    <p data-aos="fade-up" data-aos-delay="100">
+      Te ayudamos a transformar tu espacio con una solución integral: diseño, fabricación, producción gráfica,
+      instalación e integración digital.
+    </p>
+    <a href="./contacto.html" class="btn btn-light btn-lg" data-aos="fade-up" data-aos-delay="200" style="border-radius:999px; font-weight:900;">
+      Solicitar información <i class="fas fa-arrow-right ms-2"></i>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>VM Concept store</h5>
+        <p>Sistemas modulares de exposición y escaparatismo profesional.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Enlaces rápidos</h5>
+        <ul class="footer-links">
+          <li><a href="./coleccion.html">Colección</a></li>
+          <li><a href="./concepto.html">Concepto</a></li>
+          <li><a href="./nosotros.html">Nosotros</a></li>
+          <li><a href="./sectores.html">Sectores</a></li>
+          <li><a href="./proyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>INSTORE - Escaparatismo</h5>
+        <p><i class="fas fa-map-marker-alt"></i> Calle Galileo Galilei 4, Arroyomolinos</p>
+        <p><i class="fas fa-envelope"></i> marketing@e-com.es</p>
+        <p><i class="fas fa-phone"></i> +34 916 123 456</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="copyright">© 2026 VM Concept store - INSTORE. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="main.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 100 });
+</script>
+</body>
+</html>

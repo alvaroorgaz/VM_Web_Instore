@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sectores | VM Concept store</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sector-hero {
+            position: relative;
+            min-height: 70vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .sector-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.pexels.com/photos/5638302/pexels-photo-5638302.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;
+            opacity: 0.2;
+            mix-blend-mode: overlay;
+        }
+        
+        .sector-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .sector-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sector-hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .sector-card {
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            height: 100%;
+            position: relative;
+        }
+        
+        .sector-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.15);
+        }
+        
+        .sector-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+        
+        .sector-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .sector-card:hover .sector-image img {
+            transform: scale(1.08);
+        }
+        
+        .sector-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+        
+        .sector-badge {
+            background: linear-gradient(135deg, #c4a484, #a58d7a);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .sector-content {
+            padding: 30px;
+        }
+        
+        .sector-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c4a48420, #a58d7a20);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .sector-icon i {
+            font-size: 2rem;
+            color: #c4a484;
+        }
+        
+        .sector-content h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c2c2c;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sector-content p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .sector-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .sector-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .sector-features li i {
+            color: #c4a484;
+            font-size: 1rem;
+            width: 20px;
+        }
+        
+        .sector-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #c4a484;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .sector-link:hover {
+            gap: 15px;
+            color: #a58d7a;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+            color: #fff;
+            padding: 80px 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #c4a484;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+        
+        .success-stories {
+            background: #f8f8f8;
+        }
+        
+        .story-card {
+            background: #fff;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .story-quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .story-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .story-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .story-author h5 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .story-author p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #c4a484;
+        }
+        
+        .section-title-montserrat {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            .sector-hero h1 { font-size: 2.5rem; }
+            .sector-hero p { font-size: 1rem; }
+            .stat-number { font-size: 2.5rem; }
+            .sector-content h3 { font-size: 1.4rem; }
+            .section-title-montserrat { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+
+        <!-- ✅ Botón Inicio (premium oscuro) -->
+        <a href="./index.html" class="btn-nav-home" aria-label="Volver a inicio">
+            <i class="fas fa-arrow-left"></i> Inicio
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="./nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="./coleccion.html">Colección</a></li>
+                <li class="nav-item"><a class="nav-link" href="./concepto.html">Concepto</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./sectores.html">Sectores</a></li>
+                <li class="nav-item"><a class="nav-link" href="./proyectos.html">Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section con gradiente elegante -->
+<section class="sector-hero">
+    <div class="sector-hero-content">
+        <h1 data-aos="fade-up">Sectores</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Soluciones de escaparatismo adaptadas a cada industria.<br>Diseños exclusivos que potencian tu marca.</p>
+        <div data-aos="fade-up" data-aos-delay="200">
+            <a href="#sectores" class="btn btn-light btn-lg">Descubrir soluciones <i class="fas fa-arrow-down ms-2"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Sectores Principales -->
+<section id="sectores" class="section">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-subtitle">ESPECIALISTAS POR SECTOR</span>
+            <h2 class="section-title-montserrat">Soluciones a medida para cada industria</h2>
+            <div class="divider"></div>
+            <p class="lead mt-3">Más de 15 años diseñando experiencias de compra memorables en los sectores más exigentes.</p>
+        </div>
+        
+        <div class="row g-5">
+            <!-- Fashion -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="sector-card">
+                    <div class="sector-image">
+                        <img src="https://images.pexels.com/photos/5638302/pexels-photo-5638302.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fashion Retail">
+                        <div class="sector-overlay">
+                            <span class="sector-badge">Premium</span>
+                        </div>
+                    </div>
+                    <div class="sector-content">
+                        <div class="sector-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3>Fashion</h3>
+                        <p>Sistemas de exposición diseñados para realzar cada prenda. Percheros, estanterías y displays modulares que se adaptan a colecciones cambiantes.</p>
+                        <ul class="sector-features">
+                            <li><i class="fas fa-check-circle"></i> Barras y percheros modulares</li>
+                            <li><i class="fas fa-check-circle"></i> Iluminación focalizada para prendas</li>
+                            <li><i class="fas fa-check-circle"></i> Sistemas de cambio rápido de colección</li>
+                            <li><i class="fas fa-check-circle"></i> Acabados premium en madera y metal</li>
+                        </ul>
+                        <a href="proyecto-boutique-soho.html" class="sector-link">Ver proyecto destacado <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beauty & Cosmética -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="sector-card">
+                    <div class="sector-image">
+                        <img src="https://images.pexels.com/photos/6620416/pexels-photo-6620416.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Beauty & Cosmetics">
+                        <div class="sector-overlay">
+                            <span class="sector-badge">Luxury</span>
+                        </div>
+                    </div>
+                    <div class="sector-content">
+                        <div class="sector-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3>Beauty & Cosmética</h3>
+                        <p>Espacios sensoriales que invitan al descubrimiento. Vitrinas con iluminación LED integrada y zonas de testers diseñadas para la experiencia del cliente.</p>
+                        <ul class="sector-features">
+                            <li><i class="fas fa-check-circle"></i> Iluminación LED focalizada</li>
+                            <li><i class="fas fa-check-circle"></i> Zonas de testers interactivas</li>
+                            <li><i class="fas fa-check-circle"></i> Espejos con iluminación integrada</li>
+                            <li><i class="fas fa-check-circle"></i> Acabados en materiales nobles</li>
+                        </ul>
+                        <a href="proyecto-perfumeria-gal.html" class="sector-link">Ver proyecto destacado <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gastronomía -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="sector-card">
+                    <div class="sector-image">
+                        <img src="https://images.pexels.com/photos/5638301/pexels-photo-5638301.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Gastronomía">
+                        <div class="sector-overlay">
+                            <span class="sector-badge">Gourmet</span>
+                        </div>
+                    </div>
+                    <div class="sector-content">
+                        <div class="sector-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Gastronomía</h3>
+                        <p>Expositores para productos gourmet que realzan la calidad y frescura. Estanterías para vinos, vitrinas refrigeradas integradas y mostradores de atención.</p>
+                        <ul class="sector-features">
+                            <li><i class="fas fa-check-circle"></i> Estantes específicos para botellas</li>
+                            <li><i class="fas fa-check-circle"></i> Vitrinas refrigeradas integradas</li>
+                            <li><i class="fas fa-check-circle"></i> Materiales aptos para contacto alimentario</li>
+                            <li><i class="fas fa-check-circle"></i> Zonas de degustación</li>
+                        </ul>
+                        <a href="proyecto-delishop.html" class="sector-link">Ver proyecto destacado <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Luxury & Alta Joyería -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="sector-card">
+                    <div class="sector-image">
+                        <img src="https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Luxury & Jewelry">
+                        <div class="sector-overlay">
+                            <span class="sector-badge">Exclusive</span>
+                        </div>
+                    </div>
+                    <div class="sector-content">
+                        <div class="sector-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Luxury & Joyería</h3>
+                        <p>Vitrinas con sistemas de seguridad integrados e iluminación focalizada que realza cada pieza. Diseños exclusivos para marcas de alta gama.</p>
+                        <ul class="sector-features">
+                            <li><i class="fas fa-check-circle"></i> Sistemas de seguridad integrados</li>
+                            <li><i class="fas fa-check-circle"></i> Iluminación focalizada premium</li>
+                            <li><i class="fas fa-check-circle"></i> Acabados en latón, mármol y cristal</li>
+                            <li><i class="fas fa-check-circle"></i> Mostradores de atención privada</li>
+                        </ul>
+                        <a href="proyecto-joyeria-oriol.html" class="sector-link">Ver proyecto destacado <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Estadísticas -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6" data-aos="fade-up">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Proyectos realizados</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Años de experiencia</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Sectores especializados</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfacción garantizada</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Casos de éxito -->
+<section class="section success-stories">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-subtitle">TESTIMONIOS</span>
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="story-card">
+                    <div class="story-quote">
+                        <i class="fas fa-quote-left me-2" style="color: #c4a484;"></i>
+                        El equipo de VM Concept store entendió perfectamente nuestra visión. El resultado superó todas nuestras expectativas.
+                    </div>
+                    <div class="story-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client">
+                        <div>
+                            <h5>María González</h5>
+                            <p>Boutique SOHO Barcelona</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="story-card">
+                    <div class="story-quote">
+                        <i class="fas fa-quote-left me-2" style="color: #c4a484;"></i>
+                        La calidad de los materiales y la atención al detalle son excepcionales. Nuestras ventas aumentaron un 35% desde la renovación.
+                    </div>
+                    <div class="story-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+                        <div>
+                            <h5>Carlos Ruiz</h5>
+                            <p>Perfumería Gal Madrid</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="story-card">
+                    <div class="story-quote">
+                        <i class="fas fa-quote-left me-2" style="color: #c4a484;"></i>
+                        Un equipo profesional que entiende las necesidades del retail actual. Totalmente recomendables.
+                    </div>
+                    <div class="story-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client">
+                        <div>
+                            <h5>Laura Martínez</h5>
+                            <p>Concept Store Bilbao</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Final -->
+<section class="section" style="background: linear-gradient(135deg, #c4a484, #a58d7a); color: #fff;">
+    <div class="container text-center">
+        <h2 style="color: #fff; font-size: 2.5rem; font-family: 'Montserrat', sans-serif; font-weight: 600;" data-aos="fade-up">¿Listo para transformar tu espacio?</h2>
+        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">Solicita una consultoría gratuita y descubre cómo podemos ayudarte</p>
+        <a href="contacto.html" class="btn btn-light btn-lg" data-aos="fade-up" data-aos-delay="200">Solicitar asesoramiento <i class="fas fa-arrow-right ms-2"></i></a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>VM Concept store</h5>
+                <p>Sistemas modulares de exposición y escaparatismo profesional.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces rápidos</h5>
+                <ul class="footer-links">
+                    <li><a href="coleccion.html">Colección</a></li>
+                    <li><a href="concepto.html">Concepto</a></li>
+                    <li><a href="sectores.html">Sectores</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>InStore - Escaparatismo</h5>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Galileo Galilei 4, Arroyomolinos</p>
+                <p><i class="fas fa-envelope"></i> marketing@e-com.es</p>
+                <p><i class="fas fa-phone"></i> +34 916 123 456</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="copyright">© 2026 VM Concept store - InStore. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="main.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
